@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 15th Birthday, Lucius! ⚽</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #03112e;
+      font-family: 'Roboto', sans-serif;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animated pitch grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image:
+        linear-gradient(rgba(3, 166, 245, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(3, 166, 245, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 0;
+      animation: gridShift 20s linear infinite;
+    }
+
+    @keyframes gridShift {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(50px); }
+    }
+
+    /* Scanline overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.12) 2px,
+        rgba(0, 0, 0, 0.12) 4px
+      );
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(160deg, #03112e 0%, #041730 40%, #020d22 100%);
+      border: 1px solid #0a2d5a;
+      border-radius: 4px;
+      width: 460px;
+      max-width: 100%;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(3, 166, 245, 0.2),
+        0 0 40px rgba(3, 166, 245, 0.1),
+        0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Top Chelsea bar */
+    .top-bar {
+      background: linear-gradient(90deg, #03112e, #05224a, #03112e);
+      border-bottom: 2px solid rgba(3, 166, 245, 0.5);
+      padding: 6px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-bar span {
+      font-family: 'Oswald', monospace;
+      font-size: 10px;
+      color: rgba(3, 166, 245, 0.7);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #03a6f5;
+      box-shadow: 0 0 8px #03a6f5;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    /* Hero image area */
+    .hero {
+      position: relative;
+      height: 260px;
+      background: #020d22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: brightness(0.9) contrast(1.05) saturate(1.1);
+    }
+
+    /* Blue vignette overlay */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at center, transparent 40%, rgba(2, 9, 30, 0.65) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, transparent 30%, transparent 60%, rgba(2, 9, 30, 0.7) 100%);
+      z-index: 2;
+    }
+
+    /* Chelsea badge glow */
+    .badge-glow {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 35px;
+      background: radial-gradient(ellipse, rgba(3, 166, 245, 0.35) 0%, transparent 70%);
+      filter: blur(8px);
+      z-index: 3;
+      animation: badgePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+    }
+
+    /* KTBFFH stamp */
+    .stamp {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      border: 2px solid rgba(3, 166, 245, 0.7);
+      color: rgba(3, 166, 245, 0.9);
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      padding: 3px 8px;
+      border-radius: 2px;
+      transform: rotate(-6deg);
+      z-index: 4;
+      text-transform: uppercase;
+      background: rgba(3, 166, 245, 0.08);
+    }
+
+    /* Corner brackets */
+    .corner {
+      position: absolute;
+      width: 20px; height: 20px;
+      border-color: rgba(3, 166, 245, 0.5);
+      border-style: solid;
+      z-index: 4;
+    }
+    .corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+    .corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+    .corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+    .corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+    /* Header section */
+    .header-section {
+      padding: 20px 24px 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(3, 166, 245, 0.12);
+    }
+
+    .mission-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: rgba(3, 166, 245, 0.55);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .happy-bday {
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      letter-spacing: 6px;
+      color: rgba(200, 220, 255, 0.7);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 54px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #03a6f5 60%, #0260a8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      animation: nameGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes nameGlow {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.15); }
+    }
+
+    .age-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(3, 166, 245, 0.1);
+      border: 1px solid rgba(3, 166, 245, 0.35);
+      color: #03a6f5;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      letter-spacing: 3px;
+      padding: 5px 18px;
+      margin-top: 10px;
+      text-transform: uppercase;
+    }
+
+    /* Tactical divider */
+    .tac-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 24px;
+      margin: 14px 0;
+    }
+
+    .tac-divider .line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(3, 166, 245, 0.35), transparent);
+    }
+
+    .tac-divider .diamond {
+      width: 6px; height: 6px;
+      background: rgba(3, 166, 245, 0.6);
+      transform: rotate(45deg);
+    }
+
+    /* Message box */
+    .message-box {
+      margin: 0 24px 20px;
+      background: rgba(3, 166, 245, 0.04);
+      border: 1px solid rgba(3, 166, 245, 0.14);
+      border-radius: 2px;
+      padding: 20px;
+    }
+
+    .message-box p {
+      color: rgba(180, 210, 240, 0.85);
+      font-size: 14.5px;
+      line-height: 1.8;
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: 400;
+    }
+
+    .message-box p:last-child { margin-bottom: 0; }
+
+    .message-box .highlight {
+      color: #03a6f5;
+      font-weight: 700;
+    }
+
+    /* Emoji row */
+    .emoji-row {
+      text-align: center;
+      padding: 4px 0 14px;
+      font-size: 24px;
+      letter-spacing: 8px;
+    }
+
+    /* Signature */
+    .signature {
+      text-align: center;
+      padding: 0 24px 8px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: rgba(3, 166, 245, 0.55);
+      text-transform: uppercase;
+    }
+
+    /* Bottom bar */
+    .bottom-bar {
+      background: linear-gradient(90deg, #03112e, #05224a, #03112e);
+      border-top: 2px solid rgba(3, 166, 245, 0.3);
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bottom-bar span {
+      font-family: 'Oswald', monospace;
+      font-size: 9px;
+      color: rgba(3, 166, 245, 0.45);
+      letter-spacing: 2px;
+    }
+
+    /* Floating particles */
+    .particles-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: particleFall linear infinite;
+    }
+
+    @keyframes particleFall {
+      0% { transform: translateY(-10px); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    /* Ball spin decoration */
+    .ball-spin {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      font-size: 36px;
+      z-index: 5;
+      opacity: 0.35;
+      animation: spinBall 6s linear infinite;
+    }
+
+    @keyframes spinBall {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Particles -->
+  <div class="particles-container" id="particles"></div>
+
+  <!-- Spinning ball decoration -->
+  <div class="ball-spin">⚽</div>
+
+  <div class="card">
+    <!-- Top bar -->
+    <div class="top-bar">
+      <span>KTBFFH ⚽</span>
+      <div class="status-dot"></div>
+      <span>OPERATOR: CUPID-AI</span>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <img class="hero-image" src="lucius-birthday-2026-chelsea.png" alt="Chelsea FC" />
+      <div class="badge-glow"></div>
+      <div class="stamp">KTBFFH</div>
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="header-section">
+      <div class="mission-label">⬡ BIRTHDAY SEASON ⬡</div>
+      <div class="happy-bday">Happy Birthday</div>
+      <div class="name">Lucius</div>
+      <div class="age-badge">⚽ Turning 15 ⚽</div>
+    </div>
+
+    <!-- Divider -->
+    <div class="tac-divider">
+      <div class="line"></div>
+      <div class="diamond"></div>
+      <div class="line"></div>
+    </div>
+
+    <!-- Emoji row -->
+    <div class="emoji-row">🏆 🔵 ⚽ 🔵 🏆</div>
+
+    <!-- Message -->
+    <div class="message-box">
+      <p><span class="highlight">Happy 15th, Panda!</span> Another year older, another season stronger. 🐼</p>
+      <p>You play with heart, you game with passion — and you're growing into someone truly awesome. Keep the blue flag flying high!</p>
+      <p><span class="highlight">Keep the Blue Flag Flying High!</span> 🔵 We love you heaps. 🎂</p>
+    </div>
+
+    <!-- Signature -->
+    <div class="signature">— Daddy, Mummy, Lucas 🎖️ & Lucinda 🦄</div>
+
+    <!-- Bottom bar -->
+    <div class="bottom-bar">
+      <span>DEC 02, 2026</span>
+      <span>CHELSEA FC</span>
+      <span>CUPID-AI SYS</span>
+    </div>
+  </div>
+
+  <script>
+    // Falling Chelsea blue & white particles
+    const container = document.getElementById('particles');
+    const colors = ['rgba(3,166,245,0.7)', 'rgba(255,255,255,0.5)', 'rgba(2,96,168,0.6)'];
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      const left = Math.random() * 100;
+      const duration = Math.random() * 8 + 6;
+      const delay = Math.random() * 10;
+      const size = Math.random() * 3 + 1;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      p.style.cssText = `
+        left: ${left}%;
+        width: ${size}px;
+        height: ${size}px;
+        background: ${color};
+        animation-duration: ${duration}s;
+        animation-delay: ${delay}s;
+      `;
+      container.appendChild(p);
+    }
+  </script>
+</body>
+</html>
